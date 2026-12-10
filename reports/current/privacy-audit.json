@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-10T08:31:42.311379+00:00",
+  "version": "0.2.1",
+  "scope": "all original commits, current source and public refs",
+  "findings": [
+    "Identifying JUnit hostnames",
+    "Personal deployment paths in documentation",
+    "Process identifiers in metadata",
+    "Historical compressed source snapshot requiring removal"
+  ],
+  "public_ipv4_or_login_credentials_found": false,
+  "actions": [
+    "All six original commits rewritten",
+    "Historical source archives removed",
+    "Machine identifiers replaced with anonymous values",
+    "Old in-repository commit pointers replaced by sanitized version tags",
+    "Repository checker now rejects identifying environment metadata",
+    "Added report-anonymization command and regression coverage"
+  ],
+  "regression_tests": 58,
+  "test_record": "reports/current/privacy-tests.xml",
+  "historical_result_counts_preserved": true,
+  "github_cached_old_commit_check": "unverified: REST API returned 403",
+  "third_party_clones": "outside repository-owner control",
+  "private_backups": "excluded from Git; retained only for local rollback",
+  "review_status": "automated checks; no human signature"
+}

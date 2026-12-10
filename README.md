@@ -180,6 +180,15 @@ curl --fail http://127.0.0.1:18088/api/jobs \
 
 检查同时拒绝本地运行目录、真实配置和超过 1 MiB 的单个文件；当前样例与截图均低于此阈值。
 
+公开报告还会检查个人绝对路径、测试主机名、非回环 IPv4 和进程号。测试原始结果先留在 `runtime/`，分享前匿名化：
+
+```bash
+.venv/bin/python scripts/anonymize_report.py runtime/reports/unit-tests.xml \
+  runtime/reports/unit-tests-anonymous.xml
+```
+
+只把经过检查的匿名报告加入 `reports/`。仓库历史已做环境元数据匿名化，历史基线以版本标签定位；已有旧副本应重新克隆，避免合并旧历史。
+
 ```bash
 git add .
 .venv/bin/python scripts/check_repository.py --staged

@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 import json
+import ipaddress
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -12,6 +13,27 @@ WEIGHT_SUFFIXES = {".safetensors", ".gguf", ".bin", ".pt", ".pth", ".ckpt", ".on
 MAX_FILE_BYTES = 1024 * 1024
 PRIVATE_KEY = re.compile(rb"-----BEGIN (?:OPENSSH |RSA |EC )?PRIVATE KEY-----")
 API_SECRET = re.compile(rb"\bsk-[A-Za-z0-9_-]{24,}")
+
+
+def privacy_issues(content):
+    reasons = []
+    if re.search(rb"/(?:Users|home)/[A-Za-z0-9_.-]+(?:/|\b)", content):
+        reasons.append("personal home or deployment path")
+    hosts = re.findall(rb"hostname=[\x22\x27]([^\x22\x27]+)", content)
+    hosts += re.findall(rb'"(?:hostname|host_name)"\s*:\s*"([^"\n]+)"', content)
+    for host in hosts:
+        if host not in {b"test-host", b"localhost", b"anonymous"}:
+            reasons.append("identifying test hostname")
+    for raw in re.findall(rb"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])", content):
+        try:
+            address = ipaddress.ip_address(raw.decode())
+        except ValueError:
+            continue
+        if not address.is_loopback and not address.is_unspecified:
+            reasons.append("non-loopback server address")
+    if re.search(rb'"(?:model_pid|pid)"\s*:\s*\d+', content):
+        reasons.append("machine process identifier")
+    return sorted(set(reasons))
 
 
 def staged_files(root):
@@ -57,6 +79,8 @@ def inspect(root, staged=False):
             content = read()
             if PRIVATE_KEY.search(content) or API_SECRET.search(content):
                 issues.append({"file": name, "reason": "possible private key or API credential"})
+            for reason in privacy_issues(content):
+                issues.append({"file": name, "reason": reason})
     if not count:
         issues.append({"file": "", "reason": "no files to inspect"})
     return {"at": datetime.now(timezone.utc).isoformat(), "scope": "git index" if staged else "source directory", "result": "failed" if issues else "passed", "files": count, "bytes": total, "issues": issues}
