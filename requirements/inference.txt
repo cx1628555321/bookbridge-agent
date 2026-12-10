@@ -1,0 +1,6 @@
+# Optional GPU environment. Direct dependencies from the tested RTX 3090 setup.
+# This is not a complete transitive lock; reuse an existing environment when available.
+vllm==0.11.0
+torch==2.8.0
+transformers==4.56.1
+-r download.txt

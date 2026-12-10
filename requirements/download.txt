@@ -1,0 +1,2 @@
+# Optional model downloader, separate from the web application's dependencies.
+huggingface-hub==0.35.3

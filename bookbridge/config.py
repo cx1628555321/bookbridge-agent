@@ -5,7 +5,7 @@ from pathlib import Path
 
 @dataclass
 class Settings:
-    data_dir: Path = field(default_factory=lambda: Path(os.getenv("BOOKBRIDGE_DATA_DIR", "data")))
+    data_dir: Path = field(default_factory=lambda: Path(os.getenv("BOOKBRIDGE_DATA_DIR", "runtime/data")))
     model_url: str = field(default_factory=lambda: os.getenv("BOOKBRIDGE_MODEL_URL", "http://127.0.0.1:18080/v1").rstrip("/"))
     model: str = field(default_factory=lambda: os.getenv("BOOKBRIDGE_MODEL", "gaac-qwen3-4b"))
     api_key: str = field(default_factory=lambda: os.getenv("BOOKBRIDGE_MODEL_API_KEY", ""))
