@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "verification": "fresh GitHub mirror, every reachable historical blob",
+  "commits": 7,
+  "blobs": 160,
+  "refs": [
+    "refs/heads/main",
+    "refs/tags/v0.1.0",
+    "refs/tags/v0.2.0",
+    "refs/tags/v0.2.1-code",
+    "refs/tags/v0.2.1-docs",
+    "refs/tags/v0.2.1-evidence",
+    "refs/tags/v0.2.1-publication"
+  ],
+  "remaining_identifying_values": 0,
+  "github_cached_old_commits": "not verified; API returned 403"
+}
