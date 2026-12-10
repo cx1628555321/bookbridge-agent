@@ -6,6 +6,13 @@
 
 当前版本 **0.2.1**。仓库包含源码、依赖配置、自编测试样例和精简验证报告，**不包含模型权重、venv、数据库、用户书稿或运行日志**。模型需单独下载，或复用已有兼容服务。
 
+源码仓库：[cx1628555321/bookbridge-agent](https://github.com/cx1628555321/bookbridge-agent)。
+
+```bash
+git clone https://github.com/cx1628555321/bookbridge-agent.git
+cd bookbridge-agent
+```
+
 ## 设计架构
 
 书桥采用“浏览器工作台 + 应用服务 + 独立模型服务”的单机架构。FastAPI 校验并切分书稿，SQLite 保存任务与译稿；应用进程内的单队列 Worker 驱动 LangGraph，依次完成翻译、规则检查和至多一次修复，再通过 HTTP 调用 vLLM。默认模型在单卡 RTX 3090 上运行，应用环境与 GPU 推理环境分离。
@@ -196,4 +203,4 @@ git archive --format=zip --output=runtime/bookbridge-source.zip HEAD
 | 备份、离线安装与旧目录迁移 | [运维说明](docs/operations.md) |
 | 已完成检查、未决事项与审核状态 | [验收记录](docs/acceptance.md) |
 
-当前为 **L0 工程稿**，人工语义验收和发布签核待确认。当前范围不包含 PDF/EPUB/OCR、多用户服务、深度推理优化或 GAAC 提交适配；GitHub 发布另行进行。
+当前为 **L0 工程稿**，人工语义验收和正式发布签核待确认。当前范围不包含 PDF/EPUB/OCR、多用户服务、深度推理优化或 GAAC 提交适配。
