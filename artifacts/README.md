@@ -2,6 +2,8 @@
 
 现行解释和审核状态见 [docs/acceptance.md](../docs/acceptance.md)。本目录仅含自编样稿、合成测试负载及其机器译文，没有用户上传的私人书稿或连接凭据。
 
+**0.2.0 产品界面证据位于 [ui-0.2.0/](ui-0.2.0/)。** 包含两端 44 项测试、16 项模拟浏览器检查、8 项真实产品操作、归档完整性摘要、实际画面及部署核对。以下原有文件属于 0.1.0 历史基线，不覆盖旧记录。
+
 - `unit-tests.xml` / `remote-unit-tests.xml`：开发机/3090 机器 CPU 功能测试，不是 GPU 性能测试。
 - `browser-results.json`、`ui-desktop.png`、`ui-mobile.png`、`ui-job.png`：模拟模型的浏览器集成检查。
 - `live-browser-results.json`、`live-browser-job.json`、`ui-real-*.png`：真实远端应用和模型的界面功能检查。

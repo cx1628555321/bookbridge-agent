@@ -91,8 +91,8 @@ def create_app(settings=None, *, model_factory=None, start_worker=True):
         return {"status": "ok", "version": __version__, "worker": bool(worker.task and not worker.task.done()), "model": await model.health(), "limits": {"max_chars": settings.max_chars, "max_upload_bytes": settings.max_upload_bytes}}
 
     @app.get("/api/jobs")
-    async def jobs():
-        return {"jobs": store.list_jobs()}
+    async def jobs(archived: bool = False):
+        return {"jobs": store.list_jobs(archived=archived)}
 
     @app.post("/api/preview")
     async def preview(payload: JobCreate):
@@ -151,10 +151,13 @@ def create_app(settings=None, *, model_factory=None, start_worker=True):
     @app.post("/api/jobs/{job_id}/{action}")
     async def control_job(job_id: str, action: str):
         require_job(job_id)
-        if action not in ("pause", "resume", "cancel"):
+        if action not in ("pause", "resume", "cancel", "archive", "restore"):
             raise HTTPException(404, "操作不存在")
         try:
-            store.control(job_id, action)
+            if action in ("archive", "restore"):
+                store.set_archived(job_id, action == "archive")
+            else:
+                store.control(job_id, action)
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
         return require_job(job_id)

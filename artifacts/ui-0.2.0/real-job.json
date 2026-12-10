@@ -1,0 +1,76 @@
+{
+  "version": "0.2.0",
+  "job": {
+    "id": "3fdfefa968044346b1ed7918002bf0e3",
+    "title": "河岸的来信",
+    "target": "en",
+    "style": "faithful",
+    "glossary": {
+      "林舟": "Lin Zhou",
+      "青石镇": "Qingshi Town"
+    },
+    "chunk_chars": 500,
+    "status": "completed",
+    "error": null,
+    "pause_requested": 0,
+    "cancel_requested": 0,
+    "created_at": "2026-12-10T04:15:09.348331+00:00",
+    "updated_at": "2026-12-10T04:15:11.646844+00:00",
+    "archived": 0,
+    "chunks": [
+      {
+        "idx": 0,
+        "start": 0,
+        "end": 131,
+        "heading": "第一章 河岸的来信",
+        "status": "done",
+        "issues": [],
+        "attempts": 1,
+        "edited": 1
+      }
+    ],
+    "total": 1,
+    "done": 1,
+    "warnings": 0,
+    "source_chars": 131,
+    "usage": {
+      "calls": 1,
+      "prompt_tokens": 248,
+      "completion_tokens": 103,
+      "unknown_usage_calls": 0
+    }
+  },
+  "chunks": [
+    {
+      "job_id": "3fdfefa968044346b1ed7918002bf0e3",
+      "idx": 0,
+      "start": 0,
+      "end": 131,
+      "source": "第一章 河岸的来信\n\n林舟回到青石镇时，雨刚刚停。河边的邮局还亮着灯，窗台上放着一封没有署名的信。\n\n他小心地展开信纸。信中讲述了一位旅人怎样带着书籍走过山谷，把沿途听来的故事送给远方的孩子。林舟读完后，决定把这些文字译成另一种语言，让更多人听见那个温柔的声音。",
+      "heading": "第一章 河岸的来信",
+      "translation": "Chapter 1 The Letter by the Riverbank\n\nWhen Lin Zhou returned to Qingshi Town, the rain had just stopped. The post office by the river was still lit, with a letter without a sender on the windowsill.\n\nHe carefully unfolded the letter. The letter described how a traveler carried books through the valley and told the stories heard along the way to children far away. After reading it, Lin Zhou decided to translate these words into another language, so that more people could hear that gentle voice.",
+      "status": "done",
+      "issues": [],
+      "attempts": 1,
+      "edited": 1
+    }
+  ],
+  "calls": [
+    {
+      "id": "caa08c2b329741cf9ee166eeb5b06e40",
+      "job_id": "3fdfefa968044346b1ed7918002bf0e3",
+      "chunk_idx": 0,
+      "stage": "translate",
+      "model": "gaac-qwen3-4b",
+      "started_at": "2026-12-10T04:15:09.797007+00:00",
+      "finished_at": "2026-12-10T04:15:11.420931+00:00",
+      "latency_ms": 1540.9910874441266,
+      "status": "ok",
+      "prompt_tokens": 248,
+      "completion_tokens": 103,
+      "finish_reason": "stop",
+      "request_id": "chatcmpl-caa08c2b329741cf9ee166eeb5b06e40",
+      "error": null
+    }
+  ]
+}

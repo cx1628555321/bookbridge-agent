@@ -116,3 +116,46 @@ async def test_chunked_body_size_limit(settings):
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url="http://testserver") as client:
         response = await client.post("/api/jobs",content=oversized_body(),headers={"Content-Type":"application/json"})
         assert response.status_code == 413
+
+
+def test_archive_restore_preserves_translation_and_usage(client):
+    job = create(client, title="可归档的译稿")
+    job_id = job["id"]
+    store = client.app.state.store
+    assert client.post(f"/api/jobs/{job_id}/archive").status_code == 409
+    client.post(f"/api/jobs/{job_id}/pause")
+    store.save_chunk(job_id, 0, "A preserved translation.", [], 1)
+    call = store.start_call(job_id, 0, "translate", "test")
+    store.finish_call(call, 12, usage={"prompt_tokens": 20, "completion_tokens": 7}, finish_reason="stop")
+    before = store.get(job_id)["usage"]
+    assert client.post(f"/api/jobs/{job_id}/archive").json()["archived"] == 1
+    assert not client.get("/api/jobs").json()["jobs"]
+    assert client.get("/api/jobs?archived=true").json()["jobs"][0]["id"] == job_id
+    assert store.chunk(job_id, 0)["translation"] == "A preserved translation."
+    assert store.get(job_id)["usage"] == before
+    assert client.post(f"/api/jobs/{job_id}/restore").json()["archived"] == 0
+    assert client.get("/api/jobs").json()["jobs"][0]["id"] == job_id
+    assert not client.get("/api/jobs?archived=true").json()["jobs"]
+
+
+def test_resuming_archived_job_restores_its_visibility(client):
+    job = create(client)
+    job_id = job["id"]
+    client.post(f"/api/jobs/{job_id}/pause")
+    client.post(f"/api/jobs/{job_id}/archive")
+    resumed = client.post(f"/api/jobs/{job_id}/resume").json()
+    assert resumed["status"] == "queued" and resumed["archived"] == 0
+    assert client.get("/api/jobs").json()["jobs"][0]["id"] == job_id
+
+
+def test_existing_database_gets_archive_flag_without_data_loss(settings, store):
+    from bookbridge.store import Store
+    job_id = store.create(JobCreate(text="迁移前的原文"))
+    store.save_chunk(job_id, 0, "Existing translation.", [], 1)
+    with store.connect() as db:
+        db.execute("ALTER TABLE jobs DROP COLUMN archived")
+    migrated = Store(settings.data_dir)
+    assert migrated.get(job_id)["archived"] == 0
+    assert migrated.chunk(job_id, 0)["source"] == "迁移前的原文"
+    assert migrated.chunk(job_id, 0)["translation"] == "Existing translation."
+    assert migrated.list_jobs()[0]["id"] == job_id

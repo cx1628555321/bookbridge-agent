@@ -1,6 +1,6 @@
 # 架构与设计决策
 
-版本 0.1.0 / L0。适用于单机、单使用者、一个 Uvicorn worker；平台为 Linux 或 macOS。实际依赖版本见根目录锁文件，真机状态见[验收记录](acceptance.md)。
+版本 0.2.0 / L0，翻译流程沿用 0.1.0。适用于单机、单使用者、一个 Uvicorn worker；平台为 Linux 或 macOS。实际依赖版本见根目录锁文件，真机状态见[验收记录](acceptance.md)。
 
 ```mermaid
 flowchart LR
@@ -60,3 +60,9 @@ SQLite 是持久化边界，按片段提交。没有启用 LangGraph checkpoint�
 jobs/chunks 保存源稿和译稿；calls 保存每次实际生成请求的应用 call ID、任务/片段、阶段、原生模型响应 ID、时间、耗时、结束原因、原生 Token 用量及错误。开始时间为应用端 UTC，耗时由单调时钟计量；不把它叫客户端首 Token 时间。重试保留单独行，缺用量为 null。
 
 events 是使用者动态记录，不代替模型原生证据。所有调用默认仅走配置的本地 HTTP 服务；不启用 LangSmith 追踪，部署时显式关闭外部追踪变量。此格式为应用原生记录，并未声明兼容 GAAC 提交协议。
+
+## 产品展示与归档
+
+0.2.0 前台只保留书稿输入、翻译偏好、对照校订与下载。固定默认分块为 500 字，不调用分块预览或事件接口；调用用量和原始错误不在页面显示。失败提示用可操作的产品文案表达，完整工程记录仍由 API 和 SQLite 保留。
+
+旧数据库启动时为 jobs 增加 `archived INTEGER NOT NULL DEFAULT 0`，不重建表、不删除书稿。`GET /api/jobs` 默认列未归档记录，`?archived=true` 列归档记录；`POST /api/jobs/{id}/archive`、`restore` 控制展示。运行/排队任务需先暂停后才能归档。归档任务主动继续时自动恢复到未归档列表。旧浏览器选中的是已归档任务时，刷新回到新建页；用户仍可从“已归档”打开、阅读和恢复。

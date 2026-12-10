@@ -34,7 +34,7 @@ def ready(url,process):
 
 def main():
     checks=[];errors=[];console_errors=[];processes=[]
-    output=ROOT/"artifacts";output.mkdir(exist_ok=True)
+    output=ROOT/"artifacts"/"ui-0.2.0";output.mkdir(parents=True,exist_ok=True)
     start=time.monotonic()
     with tempfile.TemporaryDirectory(prefix="bookbridge-browser-") as data:
         model_port,app_port=port(),port()
@@ -50,19 +50,28 @@ def main():
                 page=browser.new_page(viewport={"width":1440,"height":1100},device_scale_factor=1)
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.on("console",lambda m:console_errors.append(m.text) if m.type=="error" else None)
-                page.goto(base);expect(page.locator("#model-status")).to_have_text("本地模型已就绪")
+                page.goto(base);expect(page.locator("#service-status")).to_have_text("可以开始翻译")
                 page.screenshot(path=str(output/"ui-desktop.png"),full_page=True)
                 checks.append("desktop page renders with ready model")
+                for selector in ["#chunk-size", "#preview-button", "#job-usage", "#events", "#export-json", "#export-calls"]:
+                    assert page.locator(selector).count()==0,selector
+                assert page.locator('#target option').count()==1
+                assert not page.locator('#glossary-options').evaluate('(element)=>element.open')
+                checks.append("product screen omits debugging controls, telemetry and unverified language")
                 text=(ROOT/"examples/star-river.txt").read_text()
                 page.locator("#title").fill("浏览器流程：星河")
                 page.locator("#source").fill(text)
+                page.locator("#glossary-options summary").click()
                 page.locator("#glossary").fill("林舟 = Lin Zhou\n青石镇 = Qingshi Town\n星河号 = Star River")
-                page.locator("#preview-button").click();expect(page.locator("#preview-result")).to_contain_text("识别章节")
-                checks.append("paste and chapter preview")
+                checks.append("paste and optional glossary input")
                 page.locator("#start-button").click();expect(page.locator("#job-view")).to_be_visible()
-                expect(page.locator("#job-status")).to_have_text("译稿已生成",timeout=45000)
+                expect(page.locator("#job-status")).to_have_text("翻译完成",timeout=45000)
                 expect(page.locator("#translation-output")).to_contain_text("Lin Zhou")
                 checks.append("job executes through real HTTP adapter and LangGraph with synthetic inference")
+                body=page.locator('main').inner_text()
+                for term in ['Token','tokens','JSON','模型调用','分块','待实测','次生成','原文位置']:
+                    assert term not in body,term
+                checks.append("reading view presents translation without raw diagnostic text")
                 page.reload();expect(page.locator("#job-title")).to_have_text("浏览器流程：星河")
                 expect(page.locator("#translation-output")).to_contain_text("Lin Zhou")
                 checks.append("page reload restores selected job and persisted translation")
@@ -74,6 +83,20 @@ def main():
                 assert "A carefully reviewed English translation." in (output/"browser-bilingual.md").read_text()
                 checks.append("bilingual download contains edited artifact")
                 page.screenshot(path=str(output/"ui-job.png"),full_page=True)
+                job_id=page.evaluate("localStorage.getItem('bookbridge-job')")
+                page.locator('#archive-job').click();expect(page.locator('#create-view')).to_be_visible()
+                expect(page.locator('#history')).not_to_contain_text('浏览器流程：星河')
+                page.locator('#archive-toggle').click()
+                page.locator('#history').get_by_role('button',name='浏览器流程：星河',exact=False).click()
+                expect(page.locator('#job-status')).to_have_text('已归档')
+                page.reload();expect(page.locator('#create-view')).to_be_visible()
+                assert page.evaluate("localStorage.getItem('bookbridge-job')") is None
+                page.locator('#archive-toggle').click()
+                page.locator('#history').get_by_role('button',name='浏览器流程：星河',exact=False).click()
+                page.locator('#archive-job').click()
+                expect(page.locator('#job-status')).to_have_text('翻译完成')
+                expect(page.locator('#translation-output')).to_have_text('A carefully reviewed English translation.')
+                checks.append('archive hides history without losing edits; archived stale selection resets; restore works')
                 mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
                 mobile.goto(base);expect(mobile.locator("#create-view")).to_be_visible()
                 assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth"),"mobile horizontal overflow"
@@ -83,12 +106,12 @@ def main():
                 page.locator("#file").set_input_files({"name":"上传测试.txt","mimeType":"text/plain","buffer":"中文测试文字。".encode("utf-8")})
                 page.locator("#title").fill("上传测试")
                 page.locator("#start-button").click();expect(page.locator("#job-title")).to_have_text("上传测试")
-                expect(page.locator("#job-status")).to_have_text("译稿已生成",timeout=30000)
+                expect(page.locator("#job-status")).to_have_text("翻译完成",timeout=30000)
                 checks.append("TXT upload creates and completes a job")
                 app.terminate();app.wait(timeout=15)
                 app=subprocess.Popen(app_cmd,cwd=ROOT,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);processes.append(app)
                 ready(base+"/",app);page.reload();expect(page.locator("#job-title")).to_have_text("上传测试")
-                expect(page.locator("#job-status")).to_have_text("译稿已生成")
+                expect(page.locator("#job-status")).to_have_text("翻译完成")
                 checks.append("server restart retains jobs and artifacts")
                 page.context.set_offline(True)
                 expect(page.locator("#notice")).to_contain_text("连接暂时中断",timeout=12000)

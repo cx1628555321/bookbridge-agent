@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "at": "2026-12-10T04:15:14.588359+00:00",
+  "kind": "real_3090_product_ui_check",
+  "checks": [
+    "four owned development trials archived; translations and native usage preserved",
+    "archived development selection opens clean product home",
+    "real mobile home has no horizontal overflow",
+    "real Chinese TXT upload completes with specified names",
+    "product omits diagnostics and does not poll event logs or preview",
+    "real TXT and bilingual downloads succeed",
+    "product editor saves and restores translation through real service",
+    "new verification manuscript archived after checks"
+  ],
+  "javascript_errors": [],
+  "archived_owned_demo_ids": [
+    "dc5c549642a6413da65a4c834352bbce",
+    "e7caa238f2b24a21a64c4c1905371fec",
+    "a96a99838dc34c7a89510913b6d3ad1b",
+    "8e577f12d4a749ab87e4833af13675d7"
+  ],
+  "verification_job_id": "3fdfefa968044346b1ed7918002bf0e3",
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 248,
+    "completion_tokens": 103,
+    "unknown_usage_calls": 0
+  },
+  "translation_quality": "pending_human_review",
+  "health": {
+    "status": "ok",
+    "version": "0.2.0",
+    "worker": true,
+    "model": {
+      "ready": true,
+      "model": "gaac-qwen3-4b",
+      "available_models": [
+        "gaac-qwen3-4b"
+      ]
+    },
+    "limits": {
+      "max_chars": 1000000,
+      "max_upload_bytes": 8388608
+    }
+  }
+}

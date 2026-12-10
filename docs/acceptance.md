@@ -1,4 +1,25 @@
-# 0.1.0 验收记录
+# 0.2.0 验收记录
+
+日期：2026-12-10（Asia/Shanghai）。版本：0.2.0；成熟度：**L0 工程草稿**。本轮按用户要求整理产品界面，翻译图、模型、推理配置和调用取证口径沿用 0.1.0。用户使用路径为上传/粘贴 → 翻译偏好 → 对照校订 → 下载。
+
+验收条件为[需求 R13/R14](requirements.md)：创建/阅读页面无分块参数、调用/Token 指标、时间线和 JSON/JSONL 调试下载；核心翻译/校订/下载可用；归档可恢复，升级保留原文、译文、调用和事件；桌面/手机布局可操作。开发侧由 Codex 实际执行自动化验证，人工体验和发布签核仍待确认。
+
+| 检查 | 实际方法 | 结果与依据 |
+| --- | --- | --- |
+| 本地与远端 API/Agent 回归 | `python -m pytest -q --junitxml=artifacts/ui-0.2.0/unit-tests.xml`；远端同一命令输出 remote-unit-tests.xml | 两端各 44 项通过，含归档/恢复和旧库迁移；[本地 JUnit](../artifacts/ui-0.2.0/unit-tests.xml)、[远端 JUnit](../artifacts/ui-0.2.0/remote-unit-tests.xml) |
+| 产品浏览器流程 | `python tests/browser_smoke.py`，临时模拟推理服务 | 16 项通过，无 JS 异常；[原始记录](../artifacts/ui-0.2.0/browser-results.json)。包括调试控件/文案不存在、术语展开、校订/下载、归档/恢复、刷新、断网恢复、过期选中恢复及移动端无溢出 |
+| 真实 3090 产品操作 | Chromium 经现有 SSH 转发访问原服务，上传自编《河岸的来信》，指定专名译法，等待真实生成，编辑/恢复译文，下载 TXT/双语 Markdown | 8 项通过，无 JS 异常；[原始记录](../artifacts/ui-0.2.0/real-results.json)、[原生任务工件](../artifacts/ui-0.2.0/real-job.json)。语言质量仍待人工审阅 |
+| 旧数据完整性 | 升级前 SQLite backup；对四份已知自有测试任务的原文/译文/调用/事件查询数据做迁移前后 SHA-256 核对 | 4/4 完全一致，仅归档元数据变化；[逐任务摘要](../artifacts/ui-0.2.0/archive-preservation.json)。备份位于远端忽略的 `.runtime/backups/before-ui-0.2.0.sqlite3` |
+| 画面检查 | Codex 实际查看自动化生成的桌面/手机和阅读页截图 | [真实首页](../artifacts/ui-0.2.0/real-home.png)、[真实手机](../artifacts/ui-0.2.0/real-mobile.png)、[真实阅读页](../artifacts/ui-0.2.0/real-reading.png) |
+| 部署核对 | 应用模块/静态资源逐文件比较，健康检查及 JavaScript 语法检查 | 结果见[部署核对](../artifacts/ui-0.2.0/deployment-check.json)；模型服务未重启 |
+
+工程诊断记录留在后台和取证 API，产品页面不轮询事件日志。产品只显示已实跑的英文目标，未验证的日文入口从界面移除。归档是可恢复的整理，不删除书稿；本轮新建的验证样稿也在验证后归档。缓存资源 URL 带 0.2.0 版本参数，刷新后加载新界面。
+
+本轮已知边界：没有修改翻译质量判断算法；启发式数字/段落提示仍可能误报，以折叠的校对建议呈现。没有多用户认证或公开互联网发布。未取得人工通读署名、具名发布负责人或独立发布复核，不将“产品界面整理完成”写成 L1/L2 或出版质量验收。
+
+## 0.1.0 历史验证基线
+
+以下记录对应初版 `v0.1.0` 及其中指明的试跑快照，保留用于追溯，不代表本轮重新执行了全部历史负载。
 
 记录日期：2026-12-10（Asia/Shanghai）。版本：0.1.0；成熟度：**L0 工程草稿**。已完成应用开发和单卡实跑，未取得人工通读、具名负责人签核或独立发布复核，因此不标 L1/L2，不作为正式比赛结果。
 
@@ -6,7 +27,7 @@
 
 ## 基线与环境
 
-- 应用：本文件所在 Git 提交的 0.1.0 源码，依赖固定于 `requirements.lock` / `requirements-dev.lock`。开发机 macOS arm64 / Python 3.13；3090 服务器 Linux x86_64 / Python 3.12.3。[开发环境](../artifacts/local-environment.json)、[远端应用环境](../artifacts/agent-environment.json)。
+- 应用：初版 Git 提交 `v0.1.0` 的 0.1.0 源码，依赖固定于 `requirements.lock` / `requirements-dev.lock`。开发机 macOS arm64 / Python 3.13；3090 服务器 Linux x86_64 / Python 3.12.3。[开发环境](../artifacts/local-environment.json)、[远端应用环境](../artifacts/agent-environment.json)。
 - 模型：既有 Qwen3-4B BF16，vLLM 0.11.0、torch 2.8.0、transformers 4.56.1；RTX 3090 24,576 MiB，驱动 590.48.01。[推理环境](../artifacts/inference-environment.json)、[模型与分词器逐文件 SHA-256](../artifacts/model-manifest.json)。
 - 部署：`/path/to/bookbridge-agent`；应用和模型分别监听回环端口 18088/18080，默认单 Worker、顺序生成；没有改动既有推理 Python 环境、模型权重或其他已有服务。
 - 真实短样章和长负载试跑早于最终请求体限额/前台重连修复。实际执行源码已保存为 [trial-code-20261210.tar.gz](../artifacts/trial-code-20261210.tar.gz)，[文件清单与摘要](../artifacts/trial-code-manifest.json)标明边界。最终版本另跑上传与模型调用检查，不把旧快照冒充最终完整源码。

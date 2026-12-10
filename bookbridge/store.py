@@ -29,7 +29,8 @@ class Store:
                   target TEXT NOT NULL, style TEXT NOT NULL, glossary TEXT NOT NULL,
                   chunk_chars INTEGER NOT NULL, status TEXT NOT NULL, error TEXT,
                   pause_requested INTEGER DEFAULT 0, cancel_requested INTEGER DEFAULT 0,
-                  created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+                  created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+                  archived INTEGER NOT NULL DEFAULT 0);
                 CREATE TABLE IF NOT EXISTS chunks (
                   job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
                   idx INTEGER NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL,
@@ -48,6 +49,8 @@ class Store:
                   job_id TEXT NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
                   at TEXT NOT NULL, kind TEXT NOT NULL, message TEXT NOT NULL);
             """)
+            if "archived" not in {row["name"] for row in db.execute("PRAGMA table_info(jobs)")}:
+                db.execute("ALTER TABLE jobs ADD COLUMN archived INTEGER NOT NULL DEFAULT 0")
 
     @contextmanager
     def connect(self):
@@ -91,9 +94,19 @@ class Store:
             result["usage"] = dict(db.execute("SELECT COUNT(*) AS calls, SUM(prompt_tokens) AS prompt_tokens, SUM(completion_tokens) AS completion_tokens, SUM(CASE WHEN prompt_tokens IS NULL OR completion_tokens IS NULL THEN 1 ELSE 0 END) AS unknown_usage_calls FROM calls WHERE job_id=?", (job_id,)).fetchone())
             return result
 
-    def list_jobs(self):
+    def list_jobs(self, archived=False):
         with self.connect() as db:
-            return [dict(r) for r in db.execute("SELECT j.id,j.title,j.target,j.status,j.created_at,j.updated_at,COUNT(c.idx) AS total,COALESCE(SUM(c.status IN ('done','needs_review')),0) AS done FROM jobs j LEFT JOIN chunks c ON j.id=c.job_id GROUP BY j.id ORDER BY j.created_at DESC LIMIT 100")]
+            return [dict(r) for r in db.execute("SELECT j.id,j.title,j.target,j.status,j.archived,j.created_at,j.updated_at,COUNT(c.idx) AS total,COALESCE(SUM(c.status IN ('done','needs_review')),0) AS done FROM jobs j LEFT JOIN chunks c ON j.id=c.job_id WHERE j.archived=? GROUP BY j.id ORDER BY j.created_at DESC LIMIT 100", (int(archived),))]
+
+    def set_archived(self, job_id, archived):
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT status FROM jobs WHERE id=?", (job_id,)).fetchone()
+            if not row:
+                raise KeyError(job_id)
+            if archived and row["status"] in ("queued", "running"):
+                raise ValueError("请先暂停翻译，再归档译稿")
+            db.execute("UPDATE jobs SET archived=?,updated_at=? WHERE id=?", (int(archived), now(), job_id))
 
     def chunk(self, job_id, idx):
         with self.connect() as db:
@@ -151,7 +164,7 @@ class Store:
                 db.execute("UPDATE jobs SET pause_requested=1,status=?,updated_at=? WHERE id=?",
                            ("paused" if status == "queued" else status, now(), job_id))
             elif action == "resume" and status in ("paused", "failed"):
-                db.execute("UPDATE jobs SET status='queued',pause_requested=0,cancel_requested=0,error=NULL,updated_at=? WHERE id=?", (now(), job_id))
+                db.execute("UPDATE jobs SET status='queued',archived=0,pause_requested=0,cancel_requested=0,error=NULL,updated_at=? WHERE id=?", (now(), job_id))
             elif action == "cancel" and status in ("queued", "running", "paused", "failed"):
                 db.execute("UPDATE jobs SET cancel_requested=1,status=?,updated_at=? WHERE id=?", (status if status == "running" else "cancelled", now(), job_id))
             else:

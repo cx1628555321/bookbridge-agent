@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "result": "passed",
+  "scope": "four explicitly owned development trials; original manuscript, translation, calls and events preserved byte-for-byte as query data",
+  "database_backup": ".runtime/backups/before-ui-0.2.0.sqlite3",
+  "records": [
+    {
+      "job_id": "dc5c549642a6413da65a4c834352bbce",
+      "before_sha256": "4deb5cc5bd58b2975abbe4f6775220a956247c40245ca1d30d49946a3941734b",
+      "after_sha256": "4deb5cc5bd58b2975abbe4f6775220a956247c40245ca1d30d49946a3941734b",
+      "archived": true
+    },
+    {
+      "job_id": "e7caa238f2b24a21a64c4c1905371fec",
+      "before_sha256": "0e83ffba44087aa9613d98f4ce81ebae48e0bc67319171a3c41beb97527ebdd1",
+      "after_sha256": "0e83ffba44087aa9613d98f4ce81ebae48e0bc67319171a3c41beb97527ebdd1",
+      "archived": true
+    },
+    {
+      "job_id": "a96a99838dc34c7a89510913b6d3ad1b",
+      "before_sha256": "c772ca937bac7641598c96d579a85a04a40f85c704806b665f5e9186aff3e41e",
+      "after_sha256": "c772ca937bac7641598c96d579a85a04a40f85c704806b665f5e9186aff3e41e",
+      "archived": true
+    },
+    {
+      "job_id": "8e577f12d4a749ab87e4833af13675d7",
+      "before_sha256": "7ed4161e93c08df544accafcc6bd96c98ee518ede58f3144a614cbed59dcd63f",
+      "after_sha256": "7ed4161e93c08df544accafcc6bd96c98ee518ede58f3144a614cbed59dcd63f",
+      "archived": true
+    }
+  ]
+}
