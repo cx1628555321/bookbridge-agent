@@ -1,24 +1,124 @@
 # 架构与设计决策
 
-版本 0.2.1 / L0，翻译流程沿用 0.1.0。适用于单机、单使用者、一个 Uvicorn worker；平台为 Linux 或 macOS。实际依赖版本见根目录锁文件，真机状态见[验收记录](acceptance.md)。
+适用版本：0.2.1 / L0。实现依据为代码提交 `v0.2.1-code`，翻译流程沿用 0.1.0；本文按当前实现描述，不将规划能力写成已实现。适用于单机、单使用者、一个 Uvicorn worker，平台为 Linux 或 macOS。依赖版本见 `requirements/`，实际验证与审核状态见[验收记录](acceptance.md)。
+
+本文供开发者理解、维护和复现系统。开发侧核对图示、代码路径及测试依据；具名人工审阅者待确认。通过条件是：读者能说明组件如何部署、任务如何执行、数据在哪里保存，以及失败后怎样恢复，并能定位对应实现。
+
+## 设计概览
+
+书桥将长篇翻译建模为一个有边界的 Agent 工作流：应用先确定需要翻译哪些文本，模型生成译文，程序检查结果，再决定是否进行一次修复。流程控制由代码完成，模型不自行规划工具调用，也不执行文件、网络或 shell 工具。
+
+系统由浏览器、应用服务、模型服务三部分组成。浏览器负责输入和对照校订；FastAPI 接收操作并持久化任务；应用进程内的后台 Worker 顺序执行翻译；独立 vLLM 进程在 RTX 3090 上运行模型。浏览器关闭不影响后台任务，模型服务的生命周期也不依赖某个页面连接。
+
+这套设计服务于当前明确的边界：单机单使用者、单 GPU、长文本依次处理、生成后人工校订。它没有分布式任务队列、检索增强的全文记忆、任意工具调用或自动出版质量判定。
+
+## 组件与部署
 
 ```mermaid
-flowchart LR
-    UI[浏览器工作台] --> API[FastAPI 同源 API]
-    API --> DB[(SQLite WAL)]
-    W[单任务 Worker] --> DB
-    W --> PLAN[章节与段落规划]
-    PLAN --> T[LangGraph 翻译节点]
-    T --> Q[规则检查节点]
-    Q -->|首次有疑点| R[一次修复节点]
-    R --> Q
-    Q -->|通过或保留软疑点| COMMIT[片段事务提交]
-    Q -->|修复后仍有硬错误| FAIL[失败并保留候选]
-    T --> M[HTTP 模型适配层]
-    R --> M
-    M --> V[vLLM / Qwen3-4B / RTX 3090]
-    COMMIT --> DB
+flowchart TB
+    UI[浏览器工作台] -->|同源 HTTP 请求与轮询| API
+    subgraph APP[应用进程：FastAPI / 单 Uvicorn worker]
+        API[API 与输入校验] --> PLAN[创建任务：章节与段落切分]
+        PLAN --> DB[(SQLite WAL)]
+        API -->|查询、控制、校订、导出| DB
+        W[异步后台 Worker] -->|领取任务与读取进度| DB
+        W --> G[LangGraph：翻译 / 检查 / 有限修复]
+        G --> M[HTTP 适配层 / Tenacity 传输重试]
+        W -->|保存译文与终态| DB
+        M -->|逐次调用记录| DB
+    end
+    M -->|HTTP：默认 127.0.0.1:18080| V
+    subgraph INFERENCE[独立模型进程]
+        V[vLLM] --> Q[Qwen3-4B / RTX 3090]
+    end
 ```
+
+默认应用监听 `127.0.0.1:18088`，模型监听 `127.0.0.1:18080`。远端工作台通过 SSH 转发访问，模型也可以替换为已配置的兼容端点。应用环境 `.venv/` 不安装 GPU 推理依赖，可选推理环境 `.venv-model/` 单独维护；权重和分词器放在忽略的 `models/Qwen3-4B/` 或指定的外部目录。安装与下载以 [README](../README.md) 为准。
+
+API 和后台 Worker 位于同一个应用进程；这里的后台 Worker 是异步任务，不是第二个 Uvicorn 进程。它从 SQLite 领取任务，并全局一次执行一个任务、一次翻译一个片段。模型是独立进程，通过 HTTP 交互。
+
+## 模块职责与代码导航
+
+| 模块 | 职责 | 实现入口 |
+| --- | --- | --- |
+| 浏览器页面 | 上传/粘贴、翻译偏好、目录、对照校订、下载与归档；轮询任务状态 | [static/index.html](../bookbridge/static/index.html)、[static/app.js](../bookbridge/static/app.js) |
+| API 与生命周期 | 路由、请求限额、同源修改检查、上传解析、启停 Worker、导出 | [app.py](../bookbridge/app.py)：`create_app` |
+| 输入模型与配置 | 文本/术语/参数校验、环境配置与默认预算 | [schemas.py](../bookbridge/schemas.py)、[config.py](../bookbridge/config.py) |
+| 文档切分 | 识别章回/标题边界，结合段落/句子切分，保留连续源文偏移 | [chunking.py](../bookbridge/chunking.py)：`split_text`、`decode_upload` |
+| 持久化 | 任务领取、片段保存、调用记录、控制状态、校订和归档 | [store.py](../bookbridge/store.py)：`Store` |
+| 后台调度 | 单 Worker 锁、跳过完成片段、衔接上下文、响应暂停和取消、汇总任务终态 | [worker.py](../bookbridge/worker.py)：`Worker` |
+| Agent 图 | 翻译 → 检查 → 可选修复 → 再检查的有界流程 | [agent.py](../bookbridge/agent.py)：`build_graph` |
+| 模型接入 | 组织提示、计算上下文预算、发起真实请求、传输重试及原生用量落盘 | [model.py](../bookbridge/model.py)：`ModelClient` |
+| 质量规则 | 产生硬错误或软疑点，供图路由和人工校订使用 | [quality.py](../bookbridge/quality.py)：`inspect_translation` |
+| 本地运维 | 读取 `.env`、管理自有进程、下载模型、检查提交范围 | [manage_services.py](../scripts/manage_services.py)、[download_model.py](../scripts/download_model.py)、[check_repository.py](../scripts/check_repository.py) |
+
+## 一次翻译的执行时序
+
+```mermaid
+sequenceDiagram
+    actor U as 使用者
+    participant B as 浏览器
+    participant A as API
+    participant D as SQLite
+    participant W as 后台 Worker
+    participant G as Agent 图
+    participant M as 模型服务
+    U->>B: 上传 TXT 或粘贴原文
+    B->>A: 创建翻译任务
+    A->>A: 校验、标准化、切分
+    A->>D: 保存任务与源文片段
+    A-->>B: 返回任务 ID 与排队状态
+    W->>D: 领取一个排队任务
+    loop 未提交的非空白片段
+        W->>G: 本片段、术语及上一段有限译文
+        G->>M: 请求翻译
+        M-->>G: 译文、结束原因及原生用量
+        G->>G: 规则检查
+        opt 首次生成存在疑点
+            G->>M: 带检查反馈重新翻译一次
+            M-->>G: 修复结果
+            G->>G: 再检查
+        end
+        G-->>W: 译文与检查结果
+        W->>D: 保存候选、检查结果与片段状态
+    end
+    W->>D: 保存完成、待校对或失败状态
+    B->>A: 轮询任务并读取选中片段
+    A->>D: 查询已保存状态与译文
+    A-->>B: 返回阅读内容
+    U->>B: 校订保存或下载
+    B->>A: 保存修改或请求导出
+```
+
+图中省略了暂停/取消、空白片段和传输失败分支。实际实现中，空白片段直接保存，不调用模型；完成片段在续跑时跳过；暂停/取消在片段边界检查。修复后仍有硬错误时，保留失败候选并结束该任务，不继续后面的片段。软疑点允许译稿继续生成，最终标记为待校对。
+
+## 数据模型与所有权
+
+| 数据表 | 主要内容 | 关系与用途 |
+| --- | --- | --- |
+| `jobs` | 原文、目标语言、风格、术语、分块设置、状态、控制标记、归档标记 | 一条记录代表一次翻译任务 |
+| `chunks` | 源文、偏移、标题、译文、疑点、图内生成轮数、校订标记 | 通过 `job_id` 关联任务，`job_id + idx` 唯一定位片段 |
+| `calls` | 阶段、开始/结束时间、请求/响应 ID、耗时、结束原因、原生用量或错误 | 一个片段可对应多次生成尝试，保留失败和重试 |
+| `events` | 任务事件时间、类型、可读说明 | 用于工程取证，当前产品界面不显示时间线 |
+
+数据库位于默认的 `runtime/data/bookbridge.sqlite3`。片段中的偏移针对**标准化后的原文**，不是上传文件的字节偏移。归档只改变展示标记，保留内容和调用记录；删除任务会通过外键级联删除关联记录。手动校订会更新当前译文和编辑标记、写入事件，没有实现逐版译文历史。
+
+SQLite 是任务/译稿的现行来源，浏览器内存和轮询结果仅是展示副本。浏览器本地存储只保存选中任务 ID，不保存完整书稿；导出文件是下载时的快照，不自动随后续校订更新。
+
+片段的 `attempts` 在图返回并保存结果时累计生成轮数，不代表所有 HTTP 尝试。发生超时、传输重试或图中断时，应从 `calls` 逐次核对，不能只用片段计数计算模型用量。
+
+## 技术选择与取舍
+
+| 选择 | 当前理由 | 带来的边界 |
+| --- | --- | --- |
+| 同源静态页面 + FastAPI | 一个应用入口，无独立前端构建或跨域服务配置 | 前台通过轮询读取已保存结果，没有逐 Token 展示 |
+| 进程内单队列 Worker | 配合单卡顺序处理，部署组件少 | 无跨进程调度、分布式任务队列或多用户公平调度 |
+| SQLite WAL | 本地事务、恢复和查询集中到一个持久化来源 | 数据库访问是同步调用，未验证大规模并发；只能运行一个应用 Worker |
+| LangGraph + 规则路由 | 明确约束生成、检查和一次修复 | 不是自主工具型 Agent，规则不能代替语义审稿 |
+| 独立兼容 HTTP 模型服务 | 复用已有推理环境，应用依赖与 GPU 环境分离 | 需要核对模型名称、上下文长度和接口兼容性 |
+| 有限前文 + 用户术语 | 控制单次上下文成本，提供局部衔接 | 没有全文语义记忆，长距离一致性仍需人工维护 |
+
+这些是当前项目边界下的工程取舍，没有执行框架间性能排名或据此声称最优。后续多用户队列、全文记忆或出版质量审校需要另行设计和验证。
 
 ## 为什么采用这个 harness
 
@@ -36,6 +136,8 @@ SQLite 是持久化边界，按片段提交。没有启用 LangGraph checkpoint�
 4. 优先使用 vLLM `/tokenize` 实际统计提示长度。不可用时按 UTF-8 字节数加模板开销估算，这是 Qwen 的保守预算方法，不是通用 Token 计数器；不足时先去掉上一段上下文，再缩减生成预算，低于 512 时拒绝发起生成。
 
 服务配置的上下文窗口必须与推理服务一致。最大输出默认 1536 token，额外保留 64 token 余量；没有声称支持一次把整本书塞进模型。具体模型条件见[模型说明](model.md)。
+
+预算示例：窗口为 4096 token，去掉前文后最终提示经服务端分词为 2800 token，额外余量为 64 token；本次输出上限为 `min(1536, 4096 - 2800 - 64) = 1232 token`，高于 512 token 下限，可以请求生成。若去掉前文后最终提示仍为 3600 token，剩余 `4096 - 3600 - 64 = 432 token`，低于下限，拒绝请求并提示调整输入。这个计算约束容量，不说明译文是否完整。
 
 ## 状态、错误和恢复
 
@@ -70,3 +172,16 @@ events 是使用者动态记录，不代替模型原生证据。所有调用默�
 ## 0.2.1 源码与本地数据
 
 源码包保持 `bookbridge/` 导入路径，脚本统一命名于 `scripts/`。模型在忽略的 `models/Qwen3-4B/` 或用户指定的外部路径，应用环境 `.venv/` 和可选模型环境 `.venv-model/` 分离。任务数据库、日志、进程记录和新测试结果统一放入 `runtime/`，依赖固定文件放入 `requirements/`。仓库仅保留精简的 `reports/` 验证元数据。
+
+## 如何核对这份设计
+
+| 设计结论 | 对应验证入口 |
+| --- | --- |
+| 标准化与无损切分 | [test_chunking.py](../tests/test_chunking.py)：连续偏移、章段边界、编码与百万字覆盖 |
+| 一次修复、失败保留、续跑和边界控制 | [test_agent.py](../tests/test_agent.py)：图和 Worker 流程 |
+| 原生调用记录、有限传输重试和预算拒绝 | [test_model.py](../tests/test_model.py)：使用模拟 HTTP 端点验证协议和错误路径 |
+| 任务、校订、归档、旧库迁移和导出 | [test_store_api.py](../tests/test_store_api.py)：API 与 SQLite 行为 |
+| 页面输入、恢复与下载 | [browser/check_ui.py](../tests/browser/check_ui.py)：临时模拟推理服务上的浏览器流程 |
+| 实际模型与重复负载恢复 | [live/check_translation.py](../tests/live/check_translation.py)、[live/check_resume.py](../tests/live/check_resume.py)：需已运行的真实服务 |
+
+当前证据集中于单卡本地场景，实际执行记录见[验收记录](acceptance.md)。多用户并发、断电/磁盘满、自然整本长书的语义质量和独立人工架构审核仍未验证。

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-10T08:12:20.220949+00:00",
+  "application_version": "0.2.1",
+  "implementation_baseline": "v0.2.1-code",
+  "scope": "documentation only",
+  "checks": [
+    "local Markdown links resolve",
+    "component and sequence diagrams have balanced Markdown fences",
+    "module and symbol references match implementation",
+    "planning occurs during Store.create, not in background Worker",
+    "context-budget examples recalculated"
+  ],
+  "result": "passed",
+  "mermaid_visual_rendering": "not_verified",
+  "human_architecture_review": "pending",
+  "application_tests": "not rerun; no code changes",
+  "document_sha256": null
+}
