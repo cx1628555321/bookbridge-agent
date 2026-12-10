@@ -1,0 +1,18 @@
+{
+  "kind": "real_model_functional_trial",
+  "dispatched_at": "2026-12-10T07:40:38.099878+00:00",
+  "job_id": "1366d36e3e2e4760b3b5906e98a57dfc",
+  "elapsed_seconds": 21.0276656486094,
+  "status": "completed_with_warnings",
+  "done": 3,
+  "total": 3,
+  "warnings": 3,
+  "usage": {
+    "calls": 6,
+    "prompt_tokens": 2327,
+    "completion_tokens": 1227,
+    "unknown_usage_calls": 0
+  },
+  "translation_quality": "pending_human_review",
+  "scope": "single job, sequential chunks, no benchmark or GAAC score"
+}

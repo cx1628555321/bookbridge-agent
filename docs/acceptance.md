@@ -13,14 +13,18 @@
 
 ## 实际检查
 
-当前执行结果在整理结束后写入 `reports/current/`。尚未完成的项目标待验证，不能把历史通过值冒充本轮结果。
+本轮记录保存在 `reports/current/`。干净源码验证对应代码提交 `v0.2.1-code`，记录包含完整 commit 和 tree 摘要；后续仅补充验收文档与结果元数据。没有把历史通过值冒充本轮结果。
 
 | 项目 | 当前结果/证据 |
 | --- | --- |
-| 本地回归 | 56 项通过，见后续保存的本轮 JUnit |
-| 浏览器流程 | 16 项通过，无 JS 异常；模拟推理，不是 GPU 实测 |
-| 仓库暂存区/干净源码包 | 待本轮最终核对 |
-| 远端回归与目录迁移 | 待本轮实际执行后记录 |
+| 干净源码回归 | 在独立临时目录、新 venv 中按 `requirements/dev.lock` 安装依赖；56 项通过，见[JUnit](../reports/current/unit-tests-clean.xml) |
+| 干净源码浏览器 | 16 项通过，无 JS 异常；模拟推理，不是 GPU 实测，见[原始记录](../reports/current/browser-checks.json) |
+| 独立安装与打包 | 依赖安装、pip check、回归、浏览器和 wheel 构建均通过；wheel 含前台资源且无模型，见[独立环境记录](../reports/current/clean-source.json) |
+| 提交内容检查 | 暂存区未发现模型、venv、运行数据、私有配置或常见凭据；见[范围记录](../reports/current/source-check.json)，最终提交前再次执行相同检查 |
+| 远端回归 | 56 项通过，见[远端 JUnit](../reports/current/unit-tests-server.xml) |
+| 远端目录迁移 | 原有 5 任务、42 片段、79 调用、109 事件的查询数据摘要迁移前后完全一致，模型进程 PID/启动标识保持不变，见[完整性记录](../reports/current/runtime-migration.json) |
+| 新路径真实翻译 | 经 `tests/live/check_translation.py` 完成 773 字样章 3/3 段真实生成；自动核对项保留，验证任务随后归档，见[试跑摘要](../reports/current/translation-check.json) |
+| 部署文件和健康 | 19 个应用/脚本文件与本地逐字节一致，0.2.1 Worker 和真实模型均就绪，见[部署记录](../reports/current/deployment-check.json) |
 | 模型下载与新建 GPU 环境 | 复用既有环境和权重；本轮未重新下载/完整重建，不宣称已验证新环境安装 |
 
 ## 已有基线与追溯

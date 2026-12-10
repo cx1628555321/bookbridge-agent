@@ -1,0 +1,30 @@
+{
+  "version": "0.2.1",
+  "result": "passed",
+  "tables": {
+    "jobs": {
+      "rows": 5,
+      "before_sha256": "927a55824b7529b38598757d6040f765df4ef4e85d51bf4adba8a0194fea2a8d",
+      "after_sha256": "927a55824b7529b38598757d6040f765df4ef4e85d51bf4adba8a0194fea2a8d"
+    },
+    "chunks": {
+      "rows": 42,
+      "before_sha256": "054ed3343e39cca755dcfddf62c0e48200a1cbee62115021ae7fec5c6884be4c",
+      "after_sha256": "054ed3343e39cca755dcfddf62c0e48200a1cbee62115021ae7fec5c6884be4c"
+    },
+    "calls": {
+      "rows": 79,
+      "before_sha256": "a9bbe4c76b19388bb855f2ea82072444d681844c24abb38e4ffc194982f58c4e",
+      "after_sha256": "a9bbe4c76b19388bb855f2ea82072444d681844c24abb38e4ffc194982f58c4e"
+    },
+    "events": {
+      "rows": 109,
+      "before_sha256": "70338e7e15b3cc6ca72c5b2d37c067970de32d540d9975f76382cc12e715e9c7",
+      "after_sha256": "70338e7e15b3cc6ca72c5b2d37c067970de32d540d9975f76382cc12e715e9c7"
+    }
+  },
+  "model_process_preserved": true,
+  "model_pid": null,
+  "old_data_directory_present": false,
+  "new_database": "runtime/data/bookbridge.sqlite3"
+}

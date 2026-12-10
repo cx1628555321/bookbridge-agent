@@ -165,6 +165,8 @@ curl --fail http://127.0.0.1:18088/api/jobs \
 
 提交前检查**暂存区实际内容**，即使误用 `git add -f` 加入权重也会报错：
 
+检查同时拒绝本地运行目录、真实配置和超过 1 MiB 的单个文件；当前样例与截图均低于此阈值。
+
 ```bash
 git add .
 .venv/bin/python scripts/check_repository.py --staged

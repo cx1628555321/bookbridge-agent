@@ -1,0 +1,46 @@
+{
+  "version": "0.2.1",
+  "source_tree": null,
+  "archive_sha256": null,
+  "archive_bytes": 368640,
+  "steps": [
+    {
+      "check": "source package excludes models, environments, data and secrets",
+      "returncode": 0
+    },
+    {
+      "check": "create independent virtual environment",
+      "returncode": 0
+    },
+    {
+      "check": "install development dependencies from reorganized locks",
+      "returncode": 0
+    },
+    {
+      "check": "check installed dependencies",
+      "returncode": 0
+    },
+    {
+      "check": "run unit tests from clean source",
+      "returncode": 0
+    },
+    {
+      "check": "run browser workflow from clean source",
+      "returncode": 0
+    },
+    {
+      "check": "build distributable wheel from clean source",
+      "returncode": 0
+    }
+  ],
+  "wheel": {
+    "name": "bookbridge_agent-0.2.1-py3-none-any.whl",
+    "bytes": 35387,
+    "sha256": "899ea8846581b8a42042a26e0283ca1f64ca610d30fca04344b0fb2938746b66",
+    "static_assets_included": true,
+    "weights_included": false
+  },
+  "result": "passed",
+  "scope": "clean Git-index source export, new Python environment; no model download or GPU installation",
+  "source_commit": "v0.2.1-code"
+}

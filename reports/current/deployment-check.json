@@ -1,0 +1,43 @@
+{
+  "version": "0.2.1",
+  "at": "2026-12-10T07:43:38.631263+00:00",
+  "source_files": {
+    "bookbridge/__init__.py": "1df8d53aba539e667ec551426125665f9d045da050789b5e5071be3c3ea242cf",
+    "bookbridge/agent.py": "7d16b9b76fdc9112af6b7eb94dd8a1ff9b51034667571df2136e83f105278a1f",
+    "bookbridge/app.py": "0851d46f97510eff4290c1e1208a399183bc1c87d795bf292abed383b0979c94",
+    "bookbridge/chunking.py": "dd4ef66d435f76de7a835661b8568833bf8c25ef10464cf744b6b63926e9b7ec",
+    "bookbridge/config.py": "fb2a612e04fbad36bc7942783b2a610aad30a2004e3ac908a79a18662aec3fdd",
+    "bookbridge/model.py": "59fbc7f2e77207b0d3a79a745430aa2c74bff50ef2d722b7113d191e11e281cc",
+    "bookbridge/quality.py": "bfc8d2b95224dcfbd9d74e835d5d3020308fb400fdc3462d0a253ad8215bb441",
+    "bookbridge/schemas.py": "aa6ff7151d7be7f024d5f85f6520cf8f20dca0531bcab2c9122c5070c0835198",
+    "bookbridge/static/app.js": "e1423279cb582ce621d38cc9d4e0dfe1fc68ba5f193b9637956b1ffd88fe59cd",
+    "bookbridge/static/index.html": "70e5d08fa0ee48b2e61a170c7b895b8eca50c50de0ed046ad5f3c984f169a531",
+    "bookbridge/static/style.css": "b43249f7dfa2bfb51fba21454755009ad5a0ea64a82be565b54298041a15ddd2",
+    "bookbridge/store.py": "21956881bbe80538663a4b19c524c081daff44236ea66a02d69f9c5965d8137a",
+    "bookbridge/worker.py": "7881a323cadb68b43bb5ef4e065aa15b8a5685e95a362d29194eeb192109e653",
+    "scripts/check_repository.py": "38607a2f0e97d68eb3374b67b5754d913d4cb5024182c0f07bc5c6382f4f98e9",
+    "scripts/download_model.py": "e05e356ca744348a58ac392fafa6cce8b4cb4fc1d03e87f3ae173b238e923cf3",
+    "scripts/inspect_environment.py": "bb4c9e280d9d9b1c3fd3d82ca69ef1003ecb9334f5341c5717c893d2bbed7496",
+    "scripts/manage_services.py": "d754b97f51575cbe1dd8b217664d9f1e6e4e9efa3d43ab5aac395e90e8628cf6",
+    "scripts/record_model_manifest.py": "d0530e32771894b4b5010a60c5f3c610bd98bc002d3ed573846243f4a1a658a8",
+    "scripts/run_app.sh": "00b90b8dce8766d6e9b3693cd948b7f23dacfa451114a9f61431e9dae723489c"
+  },
+  "health": {
+    "status": "ok",
+    "version": "0.2.1",
+    "worker": true,
+    "model": {
+      "ready": true,
+      "model": "gaac-qwen3-4b",
+      "available_models": [
+        "gaac-qwen3-4b"
+      ]
+    },
+    "limits": {
+      "max_chars": 1000000,
+      "max_upload_bytes": 8388608
+    }
+  },
+  "result": "passed",
+  "scope": "application and service scripts match local code after runtime migration; model service reused"
+}
