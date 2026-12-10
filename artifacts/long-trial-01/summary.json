@@ -1,0 +1,29 @@
+{
+  "kind": "real_model_synthetic_long_workload",
+  "at": "2026-12-10T03:47:02.896341+00:00",
+  "source": "self-authored sample repeated; not a natural full-book quality test",
+  "source_chars": 9325,
+  "repetitions": 12,
+  "concurrency": 1,
+  "job_id": "e7caa238f2b24a21a64c4c1905371fec",
+  "done": 36,
+  "total": 36,
+  "status": "completed_with_warnings",
+  "warnings": 34,
+  "usage": {
+    "calls": 70,
+    "prompt_tokens": 28347,
+    "completion_tokens": 14435,
+    "unknown_usage_calls": 0
+  },
+  "elapsed_seconds": 229.011,
+  "checks": [
+    "real inference pause commits current chunk before stopping",
+    "real remote service stop/start retains paused job and committed progress",
+    "all source characters covered exactly by persisted chunks",
+    "resume does not regenerate previously committed chunks",
+    "every generation attempt retains native model usage"
+  ],
+  "translation_quality": "pending_human_review",
+  "performance_claim": "none; elapsed includes pause and restart"
+}

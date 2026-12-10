@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="书桥：在本地完成长篇中文电子书翻译，保留术语、上下文和阅读节奏。">
+  <title>书桥 BookBridge · 长文本翻译工作台</title>
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="书桥首页"><span class="brand-icon" aria-hidden="true">书</span><span>书桥 <small>BOOKBRIDGE</small></span></a>
+    <button id="new-job" class="new-button">＋ 新建翻译</button>
+    <div class="sidebar-label">我的译稿 <span id="job-count">0</span></div>
+    <nav id="history" aria-label="翻译历史"><p class="history-empty">你的下一本译稿<br>从这里开始。</p></nav>
+    <div class="sidebar-footer"><span class="privacy-icon" aria-hidden="true">◈</span><div>文字留在你的设备上<small>本地推理 · 自动保存进度</small></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>翻译工作台 <span class="topbar-divider">/</span> <span id="breadcrumb">新建译稿</span></span><span id="model-status" class="connection" role="status">正在连接模型…</span></header>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section id="create-view" class="workspace">
+      <div class="intro"><div><p class="eyebrow">A NEW CHAPTER, IN ANOTHER LANGUAGE</p><h1>让长篇，跨越语言。</h1><p class="subtitle">把一本书交给书桥。分段翻译，衔接上下文，留住每一处细节。</p></div><span class="edition">个人翻译工作台 <b>01</b></span></div>
+      <form id="create-form" class="create-grid">
+        <section class="card source-card">
+          <div class="card-heading"><h2>放入你的文字</h2><span class="muted">中文电子书 / 长文</span></div>
+          <label class="field-label" for="title">译稿名称</label><input id="title" name="title" maxlength="120" placeholder="给这份译稿起个名字" autocomplete="off">
+          <div class="input-tabs" role="group" aria-label="输入方式"><button type="button" id="paste-tab" class="input-tab active" aria-pressed="true">粘贴文本</button><button type="button" id="upload-tab" class="input-tab" aria-pressed="false">上传 TXT</button></div>
+          <div id="paste-panel"><label class="sr-only" for="source">中文原文</label><textarea id="source" placeholder="在这里粘贴一段文字，或一整本书…&#10;&#10;书桥会按章节和段落安排翻译。关闭页面后，任务仍会在服务端继续。" spellcheck="false"></textarea><div class="source-foot"><span>支持最多 100 万字</span><span id="char-count">0 字</span></div></div>
+          <div id="upload-panel" hidden><label id="drop-zone" class="drop-zone" for="file"><span class="upload-mark" aria-hidden="true">＋</span><strong id="file-label">选择或拖入一本电子书</strong><span>TXT / TEXT · UTF-8 或 GB18030 · 最大 8 MiB</span><input id="file" type="file" accept=".txt,.text,text/plain"></label><p class="upload-note">保留原文章节与段落。PDF、EPUB 请先转换为 TXT。</p></div>
+          <div id="preview-result" class="preview-result" hidden></div>
+          <div class="source-actions"><span class="save-hint">任务建立后，进度会自动保存</span><button type="button" class="button secondary" id="preview-button">预览分块</button><button type="submit" class="button primary" id="start-button">开始翻译</button></div>
+        </section>
+        <aside class="settings-column">
+          <section class="card settings-card"><div class="card-heading"><h2>这次，如何翻译</h2></div>
+            <label class="field-label" for="target">目标语言</label><select id="target"><option value="en">English · 英语</option><option value="ja">日本語 · 日语（待实测）</option></select>
+            <label class="field-label" for="style">译文风格</label><select id="style"><option value="faithful">忠实自然</option><option value="literary">文学表达</option><option value="plain">清晰易读</option></select>
+            <label class="field-label" for="chunk-size">每段原文字数 <span class="optional">200–700</span></label><input id="chunk-size" type="number" min="200" max="700" value="500" required><p class="field-hint">短段更易核对，长篇会依次处理。</p>
+          </section>
+          <section class="card glossary-card"><div class="card-heading"><h2>约定好每一个名字</h2><span class="optional">选填</span></div><p class="field-hint">人名、地名、专有词，全文沿用同一译法。</p><label class="sr-only" for="glossary">术语表，每行原文等于译文</label><textarea id="glossary" placeholder="林舟 = Lin Zhou&#10;星河号 = Star River&#10;青石镇 = Qingshi Town" spellcheck="false"></textarea><p class="field-hint">每行一条，以 = 分隔，最多 100 条。</p></section>
+          <div class="process-note"><span class="process-line" aria-hidden="true"></span><div><strong>逐段生成，也逐段检查</strong><p>数字、术语、遗漏与重复会被检查。疑点保留给你，译稿始终可以校订。</p></div></div>
+        </aside>
+      </form>
+      <footer class="page-foot">让阅读的边界，比语言更远。<span>BOOKBRIDGE · LOCAL EDITION</span></footer>
+    </section>
+    <section id="job-view" class="workspace" hidden>
+      <div class="job-intro"><div><p class="eyebrow">YOUR TRANSLATION, IN PROGRESS</p><h1 id="job-title"></h1><p id="job-meta" class="subtitle"></p></div><span id="job-status" class="status-tag"></span></div>
+      <section class="card progress-card"><div class="progress-top"><div><strong id="progress-label">准备翻译</strong><span id="progress-text" class="muted"></span></div><div id="job-controls" class="button-group"></div></div><progress id="progress" value="0" max="100" aria-label="翻译进度"></progress><div class="progress-bottom"><span id="job-usage"></span><span id="job-updated"></span></div><p id="job-error" class="error-text" hidden></p></section>
+      <div class="review-grid"><aside class="card chapter-card"><div class="card-heading"><h2>译稿目录</h2><span id="chunk-count" class="muted"></span></div><nav id="chunks" aria-label="译稿片段"></nav></aside>
+        <section class="card reading-card"><div class="reading-toolbar"><div><h2 id="chunk-heading">选择片段</h2><span id="chunk-detail" class="muted"></span></div><button type="button" class="button secondary small" id="edit-button" hidden>校订译文</button></div><div id="issues" class="issue-list" hidden></div><div class="bilingual"><div class="reading-column"><div class="reading-label">原文 <span>中文</span></div><div id="source-output" class="reading-text"></div></div><div class="reading-column translation-column"><div class="reading-label">译文 <span id="translation-language">English</span></div><div id="translation-output" class="reading-text empty-translation">片段完成后，译文会出现在这里。</div><label class="sr-only" for="translation-editor">校订译文</label><textarea id="translation-editor" hidden></textarea><div id="edit-actions" class="edit-actions" hidden><span>保存表示你已核对本片段，自动疑点将清除。</span><button id="discard-edit" type="button" class="button secondary small">取消</button><button id="save-edit" type="button" class="button primary small">保存校订</button></div></div></div></section>
+      </div>
+      <div class="job-bottom"><section class="card activity-card"><div class="card-heading"><h2>翻译动态</h2><span class="muted">自动更新</span></div><ol id="events" aria-live="polite"></ol></section><section class="card export-card"><h2>把译稿带走</h2><p class="field-hint">译稿供人工复核。未完成时，导出会标记为部分译稿。</p><div class="export-links"><a id="export-txt" class="button secondary">纯译文 TXT</a><a id="export-bilingual" class="button secondary">双语 Markdown</a><a id="export-json" class="text-link">项目记录 JSON</a><a id="export-calls" class="text-link">模型调用 JSONL</a></div><button type="button" id="delete-job" class="delete-button">删除此任务和文本</button></section></div>
+    </section>
+  </main>
+</body>
+</html>

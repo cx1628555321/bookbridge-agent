@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-10T03:47:46.036391+00:00",
+  "kind": "real_3090_browser_functional_check",
+  "job_id": "a96a99838dc34c7a89510913b6d3ad1b",
+  "checks": [
+    "real model ready in browser",
+    "persisted real translation visible",
+    "TXT uploaded through browser",
+    "queued job pause",
+    "page reload restores job",
+    "resume queues behind active GPU job",
+    "real queued TXT task completes",
+    "real translated text visible in browser",
+    "real bilingual download succeeds"
+  ],
+  "javascript_errors": [],
+  "translation_quality": "pending_human_review",
+  "final_status": "completed"
+}

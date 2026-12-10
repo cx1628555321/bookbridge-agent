@@ -1,0 +1,28 @@
+{
+  "kind": "synthetic_browser_integration",
+  "at": "2026-12-10T03:51:18.236744+00:00",
+  "elapsed_seconds": 9.163,
+  "checks": [
+    "desktop page renders with ready model",
+    "paste and chapter preview",
+    "job executes through real HTTP adapter and LangGraph with synthetic inference",
+    "page reload restores selected job and persisted translation",
+    "manual translation edit persists",
+    "bilingual download contains edited artifact",
+    "390px mobile layout has no horizontal overflow",
+    "TXT upload creates and completes a job",
+    "server restart retains jobs and artifacts",
+    "temporary network loss reconnects and clears stale connection notice",
+    "terminal job deletion",
+    "deleted job reference recovers to a usable new-draft screen",
+    "no browser JavaScript exceptions"
+  ],
+  "javascript_errors": [],
+  "console_errors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "translation_quality": "not_measured",
+  "inference": "synthetic loopback fixture; no GPU"
+}

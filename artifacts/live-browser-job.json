@@ -1,0 +1,75 @@
+{
+  "version": "0.1.0",
+  "job": {
+    "id": "a96a99838dc34c7a89510913b6d3ad1b",
+    "title": "真实界面验证 · TXT 上传",
+    "target": "en",
+    "style": "faithful",
+    "glossary": {
+      "林舟": "Lin Zhou",
+      "青石镇": "Qingshi Town"
+    },
+    "chunk_chars": 500,
+    "status": "completed",
+    "error": null,
+    "pause_requested": 0,
+    "cancel_requested": 0,
+    "created_at": "2026-12-10T03:47:43.811983+00:00",
+    "updated_at": "2026-12-10T03:50:52.647786+00:00",
+    "chunks": [
+      {
+        "idx": 0,
+        "start": 0,
+        "end": 44,
+        "heading": "",
+        "status": "done",
+        "issues": [],
+        "attempts": 1,
+        "edited": 0
+      }
+    ],
+    "total": 1,
+    "done": 1,
+    "warnings": 0,
+    "source_chars": 44,
+    "usage": {
+      "calls": 1,
+      "prompt_tokens": 186,
+      "completion_tokens": 41,
+      "unknown_usage_calls": 0
+    }
+  },
+  "chunks": [
+    {
+      "job_id": "a96a99838dc34c7a89510913b6d3ad1b",
+      "idx": 0,
+      "start": 0,
+      "end": 44,
+      "source": "2026年春天，林舟回到青石镇。他在河边打开一本旧书，决定把镇上的故事翻译给远方的读者。",
+      "heading": "",
+      "translation": "In the spring of 2026, Lin Zhou returned to Qingshi Town. He opened an old book by the river and decided to translate the town's stories for readers far away.",
+      "status": "done",
+      "issues": [],
+      "attempts": 1,
+      "edited": 0
+    }
+  ],
+  "calls": [
+    {
+      "id": "82fe12ee7ee24eb78619971ab8e155d6",
+      "job_id": "a96a99838dc34c7a89510913b6d3ad1b",
+      "chunk_idx": 0,
+      "stage": "translate",
+      "model": "gaac-qwen3-4b",
+      "started_at": "2026-12-10T03:50:51.746636+00:00",
+      "finished_at": "2026-12-10T03:50:52.432391+00:00",
+      "latency_ms": 593.2650091126561,
+      "status": "ok",
+      "prompt_tokens": 186,
+      "completion_tokens": 41,
+      "finish_reason": "stop",
+      "request_id": "chatcmpl-82fe12ee7ee24eb78619971ab8e155d6",
+      "error": null
+    }
+  ]
+}

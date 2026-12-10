@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-10T03:54:25.460751+00:00",
+  "result": "passed",
+  "files": {
+    "bookbridge/__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+    "bookbridge/agent.py": "7d16b9b76fdc9112af6b7eb94dd8a1ff9b51034667571df2136e83f105278a1f",
+    "bookbridge/app.py": "7e392d72ce40101ed34264553befed5fe5cbb479612edaf565a10372c9953fe3",
+    "bookbridge/chunking.py": "dd4ef66d435f76de7a835661b8568833bf8c25ef10464cf744b6b63926e9b7ec",
+    "bookbridge/config.py": "0bfa66783311562bbe1e2133754f271b3dd526ab62a4c141b305782c7a33a381",
+    "bookbridge/model.py": "59fbc7f2e77207b0d3a79a745430aa2c74bff50ef2d722b7113d191e11e281cc",
+    "bookbridge/quality.py": "bfc8d2b95224dcfbd9d74e835d5d3020308fb400fdc3462d0a253ad8215bb441",
+    "bookbridge/schemas.py": "aa6ff7151d7be7f024d5f85f6520cf8f20dca0531bcab2c9122c5070c0835198",
+    "bookbridge/static/app.js": "92edbfcf0fab483d3454103564d9eeda440b7bb7ae486c4de10147af766d594e",
+    "bookbridge/static/index.html": "bd35b9d16376cd18deff6fff886a087371f86d781c844be66fb41f9cc4d476c2",
+    "bookbridge/static/style.css": "db88a4494c0478057a91bc7075adb3db5c22fc15f8d863ee88fec945b11071b8",
+    "bookbridge/store.py": "8c6e91e39cd91c7c49b77a1b04e9e762def927f338adc458a92fe30653ba1d91",
+    "bookbridge/worker.py": "7881a323cadb68b43bb5ef4e065aa15b8a5685e95a362d29194eeb192109e653"
+  },
+  "checks": [
+    "deployed application sources match development sources byte-for-byte",
+    "final remote service restarted and healthy",
+    "real browser paste and model generation pass"
+  ],
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "worker": true,
+    "model": {
+      "ready": true,
+      "model": "gaac-qwen3-4b",
+      "available_models": [
+        "gaac-qwen3-4b"
+      ]
+    },
+    "limits": {
+      "max_chars": 1000000,
+      "max_upload_bytes": 8388608
+    }
+  }
+}

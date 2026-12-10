@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "version": "0.1.0",
+  "worker": true,
+  "model": {
+    "ready": true,
+    "model": "gaac-qwen3-4b",
+    "available_models": [
+      "gaac-qwen3-4b"
+    ]
+  },
+  "limits": {
+    "max_chars": 1000000,
+    "max_upload_bytes": 8388608
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0",
+    "langgraph": null,
+    "tenacity": null,
+    "torch": "2.8.0",
+    "transformers": "4.56.1",
+    "vllm": "0.11.0",
+    "sglang": null
+  },
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 339 MiB, 590.48.01"
+}

@@ -1,0 +1,75 @@
+{
+  "version": "0.1.0",
+  "job": {
+    "id": "8e577f12d4a749ab87e4833af13675d7",
+    "title": "书桥 · 最终版本试跑",
+    "target": "en",
+    "style": "faithful",
+    "glossary": {
+      "林舟": "Lin Zhou",
+      "青石镇": "Qingshi Town"
+    },
+    "chunk_chars": 500,
+    "status": "completed",
+    "error": null,
+    "pause_requested": 0,
+    "cancel_requested": 0,
+    "created_at": "2026-12-10T03:54:22.807140+00:00",
+    "updated_at": "2026-12-10T03:54:23.979635+00:00",
+    "chunks": [
+      {
+        "idx": 0,
+        "start": 0,
+        "end": 33,
+        "heading": "",
+        "status": "done",
+        "issues": [],
+        "attempts": 1,
+        "edited": 0
+      }
+    ],
+    "total": 1,
+    "done": 1,
+    "warnings": 0,
+    "source_chars": 33,
+    "usage": {
+      "calls": 1,
+      "prompt_tokens": 178,
+      "completion_tokens": 28,
+      "unknown_usage_calls": 0
+    }
+  },
+  "chunks": [
+    {
+      "job_id": "8e577f12d4a749ab87e4833af13675d7",
+      "idx": 0,
+      "start": 0,
+      "end": 33,
+      "source": "林舟在青石镇读书。他把故事译成英文，让远方的读者也能认识这座小镇。",
+      "heading": "",
+      "translation": "Lin Zhou studied in Qingshi Town. He translated the story into English, allowing readers far away to learn about this small town.",
+      "status": "done",
+      "issues": [],
+      "attempts": 1,
+      "edited": 0
+    }
+  ],
+  "calls": [
+    {
+      "id": "597735fb6ade40829b0b2e1a327e41b2",
+      "job_id": "8e577f12d4a749ab87e4833af13675d7",
+      "chunk_idx": 0,
+      "stage": "translate",
+      "model": "gaac-qwen3-4b",
+      "started_at": "2026-12-10T03:54:23.247617+00:00",
+      "finished_at": "2026-12-10T03:54:23.762812+00:00",
+      "latency_ms": 433.6681179702282,
+      "status": "ok",
+      "prompt_tokens": 178,
+      "completion_tokens": 28,
+      "finish_reason": "stop",
+      "request_id": "chatcmpl-597735fb6ade40829b0b2e1a327e41b2",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "command": ".venv/bin/python -m pip wheel . --no-deps --wheel-dir artifacts/private/dist",
+  "result": "passed",
+  "wheel": "bookbridge_agent-0.1.0-py3-none-any.whl",
+  "sha256": "7480bdf038343fd5c1dba1e0cdb705fbe58fd1bf7e743adc89245ae7f1f2aaa7",
+  "checks": [
+    "wheel builds",
+    "all frontend static assets packaged"
+  ],
+  "build_mode": "PEP 517 isolated build",
+  "editable_without_build_dependencies": "unsupported; install normal build dependencies or use default isolation"
+}

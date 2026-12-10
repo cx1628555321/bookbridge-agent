@@ -1,0 +1,95 @@
+{
+  "archive": "trial-code-20261210.tar.gz",
+  "sha256": "ca7fe3b3290a581eeabf6ea227f5ecdef264339a650711a35ea5c1811ff3ee28",
+  "files": [
+    {
+      "file": "bookbridge/agent.py",
+      "sha256": "7d16b9b76fdc9112af6b7eb94dd8a1ff9b51034667571df2136e83f105278a1f"
+    },
+    {
+      "file": "bookbridge/__init__.py",
+      "sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    {
+      "file": "bookbridge/worker.py",
+      "sha256": "7881a323cadb68b43bb5ef4e065aa15b8a5685e95a362d29194eeb192109e653"
+    },
+    {
+      "file": "bookbridge/chunking.py",
+      "sha256": "dd4ef66d435f76de7a835661b8568833bf8c25ef10464cf744b6b63926e9b7ec"
+    },
+    {
+      "file": "bookbridge/app.py",
+      "sha256": "6bdb590d4696cdcdaa872527204ff94828a2263dc1f20649327d23b86c9810e0"
+    },
+    {
+      "file": "bookbridge/static/app.js",
+      "sha256": "8fa1a6f8c71111d2832d9df364bbd1d6f1c6e311335b25b89f3997b781712c1c"
+    },
+    {
+      "file": "bookbridge/static/style.css",
+      "sha256": "db88a4494c0478057a91bc7075adb3db5c22fc15f8d863ee88fec945b11071b8"
+    },
+    {
+      "file": "bookbridge/static/index.html",
+      "sha256": "bd35b9d16376cd18deff6fff886a087371f86d781c844be66fb41f9cc4d476c2"
+    },
+    {
+      "file": "bookbridge/quality.py",
+      "sha256": "bfc8d2b95224dcfbd9d74e835d5d3020308fb400fdc3462d0a253ad8215bb441"
+    },
+    {
+      "file": "bookbridge/config.py",
+      "sha256": "0bfa66783311562bbe1e2133754f271b3dd526ab62a4c141b305782c7a33a381"
+    },
+    {
+      "file": "bookbridge/schemas.py",
+      "sha256": "aa6ff7151d7be7f024d5f85f6520cf8f20dca0531bcab2c9122c5070c0835198"
+    },
+    {
+      "file": "bookbridge/store.py",
+      "sha256": "8c6e91e39cd91c7c49b77a1b04e9e762def927f338adc458a92fe30653ba1d91"
+    },
+    {
+      "file": "bookbridge/model.py",
+      "sha256": "59fbc7f2e77207b0d3a79a745430aa2c74bff50ef2d722b7113d191e11e281cc"
+    },
+    {
+      "file": "scripts/model_manifest.py",
+      "sha256": "d0530e32771894b4b5010a60c5f3c610bd98bc002d3ed573846243f4a1a658a8"
+    },
+    {
+      "file": "scripts/serve.sh",
+      "sha256": "b33b2bb87329513e6ade9f09f7cc7abe233c2ee5e2506688cbb1d2f4fa123b5c"
+    },
+    {
+      "file": "scripts/services.py",
+      "sha256": "c70efa62163b3c94dc3db50387dd706161e39e9171104fc7384ef66ab23ebd68"
+    },
+    {
+      "file": "scripts/smoke_real.py",
+      "sha256": "33bfcee3283d87896d8d6eec035929e874c30fbb1f45fe55b0ef52a8a0f62f15"
+    },
+    {
+      "file": "scripts/inventory.py",
+      "sha256": "bb4c9e280d9d9b1c3fd3d82ca69ef1003ecb9334f5341c5717c893d2bbed7496"
+    },
+    {
+      "file": "pyproject.toml",
+      "sha256": "697b8023dc158ab0a2d5a75d196c887fe7e3de888697f573c29da30ac9199828"
+    },
+    {
+      "file": "requirements.lock",
+      "sha256": "08eb3ada7ffdb5eadff57edcb3583d0b123ae6fce2c23146a12dbf5639ccd341"
+    },
+    {
+      "file": "requirements-dev.lock",
+      "sha256": "2f40777932b5f3229226feeabae2fc553c4a67e991a40dbaeddaf5c14fd2f6b1"
+    }
+  ],
+  "long_trial_runner": {
+    "file": "scripts/live_acceptance.py",
+    "sha256": "d9e2098a9e2a761ee1519f88036bf7abdc6911a005cdfaae4b01c2bf5a12f40e"
+  },
+  "boundary": "source used by short and long real-model trials, before final request-limit and reconnection fixes; no runtime data or credentials"
+}

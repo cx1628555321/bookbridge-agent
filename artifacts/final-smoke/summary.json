@@ -1,0 +1,22 @@
+{
+  "kind": "final_deployed_source_real_model_browser_smoke",
+  "at": "2026-12-10T03:54:24.677417+00:00",
+  "job_id": "8e577f12d4a749ab87e4833af13675d7",
+  "status": "completed",
+  "usage": {
+    "calls": 1,
+    "prompt_tokens": 178,
+    "completion_tokens": 28,
+    "unknown_usage_calls": 0
+  },
+  "checks": [
+    "real model health",
+    "paste through final UI",
+    "native inference and persistent result",
+    "expected glossary visible",
+    "OpenAPI served without external CDN",
+    "browser has no JavaScript exceptions"
+  ],
+  "javascript_errors": [],
+  "translation_quality": "pending_human_review"
+}
