@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-10T16:50:08.341444+08:00",
+  "version": "0.2.1",
+  "maturity": "L0",
+  "repository": "https://github.com/cx1628555321/bookbridge-agent",
+  "verified_source_commit": "14a6d6324811abd5b049276657d911d7b5033fc5",
+  "purpose": "Verify that a new clone and explicit requests for each original commit cannot retrieve the unanonymized history from the recreated repository.",
+  "verifier": "Codex automated checks; independent document reading recorded separately; no human approval",
+  "acceptance_criteria": [
+    "Repository has a new identity at the same URL.",
+    "Fresh mirror contains no original commits or known identifying environment metadata.",
+    "Explicit Git fetch of all six original commit IDs is rejected by the server.",
+    "Original commit API requests fail and original raw README requests return 404."
+  ],
+  "repository_id_changed": true,
+  "same_url": true,
+  "fresh_mirror_object_counts": {
+    "blob": 161,
+    "tree": 51,
+    "commit": 8
+  },
+  "identifying_values": 0,
+  "original_commits_checked": 6,
+  "old_commit_tests": [
+    {
+      "baseline_label": "v0.1.0",
+      "included_in_clone": false,
+      "explicit_fetch_succeeded": false,
+      "server_rejected_old_object": true
+    },
+    {
+      "baseline_label": "v0.2.0",
+      "included_in_clone": false,
+      "explicit_fetch_succeeded": false,
+      "server_rejected_old_object": true
+    },
+    {
+      "baseline_label": "v0.2.1-code",
+      "included_in_clone": false,
+      "explicit_fetch_succeeded": false,
+      "server_rejected_old_object": true
+    },
+    {
+      "baseline_label": "v0.2.1-evidence",
+      "included_in_clone": false,
+      "explicit_fetch_succeeded": false,
+      "server_rejected_old_object": true
+    },
+    {
+      "baseline_label": "v0.2.1-docs",
+      "included_in_clone": false,
+      "explicit_fetch_succeeded": false,
+      "server_rejected_old_object": true
+    },
+    {
+      "baseline_label": "v0.2.1-publication",
+      "included_in_clone": false,
+      "explicit_fetch_succeeded": false,
+      "server_rejected_old_object": true
+    }
+  ],
+  "http_checks": [
+    {
+      "baseline_label": "v0.1.0",
+      "commit_api_status": 422,
+      "raw_readme_status": 404
+    },
+    {
+      "baseline_label": "v0.2.0",
+      "commit_api_status": 422,
+      "raw_readme_status": 404
+    },
+    {
+      "baseline_label": "v0.2.1-code",
+      "commit_api_status": 422,
+      "raw_readme_status": 404
+    },
+    {
+      "baseline_label": "v0.2.1-evidence",
+      "commit_api_status": 422,
+      "raw_readme_status": 404
+    },
+    {
+      "baseline_label": "v0.2.1-docs",
+      "commit_api_status": 422,
+      "raw_readme_status": 404
+    },
+    {
+      "baseline_label": "v0.2.1-publication",
+      "commit_api_status": 422,
+      "raw_readme_status": 404
+    }
+  ],
+  "restored_refs": [
+    "refs/heads/main",
+    "refs/tags/v0.1.0",
+    "refs/tags/v0.2.0",
+    "refs/tags/v0.2.1-code",
+    "refs/tags/v0.2.1-docs",
+    "refs/tags/v0.2.1-evidence",
+    "refs/tags/v0.2.1-publication"
+  ],
+  "commands": [
+    "git clone --mirror <repository-url> <empty-directory>",
+    "git cat-file --batch-all-objects --batch-check",
+    "git cat-file -e <original-id>^{commit}",
+    "git fetch --no-tags <repository-url> <original-id>",
+    "GET /repos/<owner>/<repository>/commits/<original-id>",
+    "GET https://raw.githubusercontent.com/<owner>/<repository>/<original-id>/README.md"
+  ],
+  "scan_scope": [
+    "All downloaded blobs, trees and commit objects, including unreachable objects in the fresh mirror.",
+    "Known original machine/user identifiers and absolute home paths; JUnit hostname metadata."
+  ],
+  "result": "passed",
+  "limits": [
+    "Point-in-time checks for all six known original commits; no claim that third-party saved copies or independent caches were deleted.",
+    "Original IDs and raw identifying values are kept in Git-excluded private audit files, not reproduced in this report.",
+    "Application and model behavior were not retested for this documentation-only update."
+  ]
+}

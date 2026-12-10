@@ -187,7 +187,7 @@ curl --fail http://127.0.0.1:18088/api/jobs \
   runtime/reports/unit-tests-anonymous.xml
 ```
 
-只把经过检查的匿名报告加入 `reports/`。仓库历史已做环境元数据匿名化，历史基线以版本标签定位；已有旧副本应重新克隆，避免合并旧历史。
+只把经过检查的匿名报告加入 `reports/`。仓库历史已做环境元数据匿名化，历史基线以版本标签定位；同名远程仓库已重建，6 个原始提交 ID 均无法拉取，见[验证记录](reports/current/recreated-repository-check.json)。已有旧副本应重新克隆，避免合并或推入旧历史。第三方已保存的副本不在本次验证范围内。
 
 ```bash
 git add .

@@ -13,5 +13,7 @@
     "refs/tags/v0.2.1-publication"
   ],
   "remaining_identifying_values": 0,
-  "github_cached_old_commits": "not verified; API returned 403"
+  "github_cached_old_commits": "not verified; API returned 403",
+  "record_scope": "Historical verification before repository recreation; current remote status is in recreated-repository-check.json.",
+  "superseded_by": "reports/current/recreated-repository-check.json"
 }

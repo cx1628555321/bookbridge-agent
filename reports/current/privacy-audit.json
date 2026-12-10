@@ -15,13 +15,17 @@
     "Machine identifiers replaced with anonymous values",
     "Old in-repository commit pointers replaced by sanitized version tags",
     "Repository checker now rejects identifying environment metadata",
-    "Added report-anonymization command and regression coverage"
+    "Added report-anonymization command and regression coverage",
+    "After an explicit old-ID fetch still succeeded on the rewritten repository, the owner deleted the original repository and Codex recreated the same name.",
+    "Restored only sanitized history and six tags; verified new clones and all six original commit fetches."
   ],
   "regression_tests": 58,
   "test_record": "reports/current/privacy-tests.xml",
   "historical_result_counts_preserved": true,
-  "github_cached_old_commit_check": "unverified: REST API returned 403",
+  "github_cached_old_commit_check": "passed after repository recreation: all six original IDs rejected by Git fetch; commit API 422 and raw README 404 for each",
   "third_party_clones": "outside repository-owner control",
   "private_backups": "excluded from Git; retained only for local rollback",
-  "review_status": "automated checks; no human signature"
+  "review_status": "automated checks; no human signature",
+  "updated_at": "2026-12-10T16:50:08.341444+08:00",
+  "current_remote_verification": "reports/current/recreated-repository-check.json"
 }
